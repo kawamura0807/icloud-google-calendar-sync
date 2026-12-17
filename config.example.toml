@@ -1,0 +1,43 @@
+# calendar-sync の設定例。`cp config.example.toml config.toml` して書き換える。
+# config.toml は .gitignore 済み（カレンダーIDやApple IDを含むため）。
+# パスワード・トークンはここに書かない。すべて macOS キーチェーンに置く。
+
+timezone = "Asia/Tokyo"
+days_ahead = 120          # 今日から何日先まで同期するか（約4か月）
+
+[safety]
+allow_write = false       # true にするまで --apply しても書き込まない。dry-run の結果を確認してから true にする
+max_deletes = 20          # 1回の実行で1カレンダーあたりこれを超える削除があれば中止
+max_delete_ratio = 0.5    # 既存コピーの半分を超える削除があれば中止
+
+# key はコピーの印に書き込まれる。運用開始後は変更しないこと。
+[[calendars]]
+key = "google-personal"           # 個人の Google アカウント
+kind = "google"
+account = "google-personal"       # キーチェーン項目名 google-service-account:google-personal に対応
+auth = "service_account"          # カレンダーを共有したサービスアカウントで読み書きする（oauth も可）
+calendar_id = "you@gmail.com"     # 共有元のカレンダーID（メインカレンダーなら Gmail アドレス）。service_account では "primary" 不可
+
+[[calendars]]
+key = "icloud"
+kind = "icloud"
+account = "icloud"                # キーチェーン項目名 icloud-app-password:icloud に対応
+username = "your-apple-id@example.com"
+calendar_name = "家族"            # 同名が複数あるときは calendar_url を指定
+# calendar_url = "https://pXX-caldav.icloud.com/.../calendars/XXXX/"
+
+# --- 複製ルール（元 → 先）-----------------------------------------------
+# mode: busy（予定ありだけ）/ full（タイトル・説明・場所もコピー）/ off（複製しない）
+# ここに書かない組は「全件を『予定あり』で複製」になる。
+# 参加者・会議リンク・添付・通知は、どのルールでもコピーしない。
+
+# 個人 Google ⇔ iCloud: 全件を詳細つきで
+[[routes]]
+from = "google-personal"
+to = "icloud"
+mode = "full"
+
+[[routes]]
+from = "icloud"
+to = "google-personal"
+mode = "full"

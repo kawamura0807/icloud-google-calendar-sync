@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  calendar-sync を5分ごとに実行する LaunchAgent のテンプレート。
+  dry-run の確認後に README「launchd 登録」の手順で __REPO__ / __HOME__ を置き換えて ~/Library/LaunchAgents/ に置く。
+  書き込みは config.toml の [safety] allow_write = true のときだけ行われる。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.calendar-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/calendar-sync</string>
+    <string>--config</string>
+    <string>__REPO__/config.toml</string>
+    <string>sync</string>
+    <string>--apply</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <key>StartInterval</key>
+  <integer>300</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/calendar-sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/calendar-sync.log</string>
+</dict>
+</plist>

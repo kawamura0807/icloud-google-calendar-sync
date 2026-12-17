@@ -1,0 +1,55 @@
+# デモ用（examples/demo-fixture.json と組み合わせる）。実在のアカウントは含まない。
+timezone = "Asia/Tokyo"
+days_ahead = 366
+
+[[calendars]]
+key = "google-a"
+kind = "google"
+calendar_id = "primary"
+
+[[calendars]]
+key = "google-b"
+kind = "google"
+calendar_id = "primary"
+
+[[calendars]]
+key = "icloud"
+kind = "icloud"
+username = "demo@example.com"
+calendar_name = "家族"
+
+# google-a = 会社、google-b = 個人 という想定のデモ（config.example.toml と同じルール）
+[[routes]]
+from = "google-b"
+to = "icloud"
+mode = "full"
+
+[[routes]]
+from = "icloud"
+to = "google-b"
+mode = "full"
+
+[[routes]]
+from = "google-a"
+to = "google-b"
+mode = "full"
+colors = ["11"]
+
+[[routes]]
+from = "google-a"
+to = "icloud"
+mode = "full"
+colors = ["11"]
+
+[[routes]]
+from = "google-b"
+to = "google-a"
+mode = "full"
+colors = ["11"]
+
+[[routes]]
+from = "icloud"
+to = "google-a"
+mode = "full"
+colors = ["11"]
+colors_via = "google-b"

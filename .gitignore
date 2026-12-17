@@ -1,0 +1,29 @@
+# Secrets and local auth (never commit)
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+# Google サービスアカウント鍵（ファイル名は <プロジェクトID>-<鍵ID>.json）
+calendar-sync-*.json
+*-service-account*.json
+token.json
+token-*.json
+tokens/
+*.pem
+*.key
+secrets/
+.auth/
+# Python / Node local
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+# calendar-sync local config / state (カレンダーIDなど個人情報を含むためコミットしない)
+config.toml
+state/
+*.lock
+# 作業記録・計画メモ（ローカルだけに置く）
+.claude/
